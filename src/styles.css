@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-canvas: var(--kadr-bg-canvas);
+  --color-panel: var(--kadr-bg-panel);
+  --color-elevated: var(--kadr-bg-elevated);
+  --color-overlay: var(--kadr-bg-overlay);
+  --color-hairline: var(--kadr-border-hairline);
+  --color-border-strong: var(--kadr-border-strong);
+  --color-ink-primary: var(--kadr-text-primary);
+  --color-ink-secondary: var(--kadr-text-secondary);
+  --color-ink-muted: var(--kadr-text-muted);
+
+  --color-accent: var(--kadr-accent);
+  --color-accent-hover: var(--kadr-accent-hover);
+  --color-accent-active: var(--kadr-accent-active);
+  --color-accent-subtle: var(--kadr-accent-subtle);
+  --color-accent-border: var(--kadr-accent-border);
+  --color-accent-fg: var(--kadr-accent-foreground);
+
+  --color-status-ok: var(--kadr-status-ok);
+  --color-status-warn: var(--kadr-status-warn);
+  --color-status-danger: var(--kadr-status-danger);
+  --color-status-info: var(--kadr-status-info);
+  --color-voice-ring: var(--kadr-voice-ring);
+
+  --ease-kadr: cubic-bezier(0.2, 0, 0, 1);
+  --ease-kadr-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-kadr-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --kadr-bg-canvas: #0A0A0C;
+  --kadr-bg-panel: #121216;
+  --kadr-bg-elevated: #1B1B21;
+  --kadr-bg-overlay: rgba(10, 10, 12, 0.82);
+  --kadr-border-hairline: rgba(255, 255, 255, 0.08);
+  --kadr-border-strong: rgba(255, 255, 255, 0.16);
+  --kadr-text-primary: #F4F4F6;
+  --kadr-text-secondary: #A6A6B2;
+  --kadr-text-muted: #72727F;
+
+  --kadr-accent: oklch(0.6000 0.2100 22.0);
+  --kadr-accent-hover: oklch(0.6550 0.2184 22.0);
+  --kadr-accent-active: oklch(0.5400 0.2016 22.0);
+  --kadr-accent-subtle: oklch(0.6000 0.2100 22.0 / 0.160);
+  --kadr-accent-border: oklch(0.6000 0.2100 22.0 / 0.440);
+  --kadr-accent-foreground: #FFFFFF;
+
+  --kadr-status-ok: oklch(0.72 0.16 155);
+  --kadr-status-warn: oklch(0.78 0.15 75);
+  --kadr-status-danger: oklch(0.64 0.21 25);
+  --kadr-status-info: oklch(0.70 0.15 235);
+  --kadr-voice-ring: oklch(0.74 0.17 155);
+
+  --tg-safe-area-inset-top: 0px;
+  --tg-safe-area-inset-bottom: 0px;
+  --tg-safe-area-inset-left: 0px;
+  --tg-safe-area-inset-right: 0px;
+  --tg-content-safe-area-inset-top: 0px;
+  --tg-content-safe-area-inset-bottom: 0px;
+  --tg-viewport-stable-height: 100dvh;
+
+  --kadr-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--kadr-bg-canvas);
+  color: var(--kadr-text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.kadr-transition {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--kadr-ease);
+}
+
+.kadr-transition-fast {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 140ms;
+  transition-timing-function: var(--kadr-ease);
+}
+
+/* Tactile thin scrollbars */
+.kadr-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--kadr-border-strong) transparent;
+}
+
+.kadr-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.kadr-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kadr-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--kadr-border-strong);
+  border-radius: 999px;
+}
+
+/* Precision studio range sliders */
+.kadr-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 20px;
+}
+
+.kadr-range:focus-visible {
+  outline: none;
+}
+
+.kadr-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--kadr-border-strong);
+}
+
+.kadr-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  background: var(--kadr-accent);
+  border: 2px solid var(--kadr-bg-canvas);
+  transition: transform 140ms var(--kadr-ease);
+}
+
+.kadr-range:hover::-webkit-slider-thumb,
+.kadr-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.kadr-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--kadr-border-strong);
+}
+
+.kadr-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--kadr-accent);
+  border: 2px solid var(--kadr-bg-canvas);
+  transition: transform 140ms var(--kadr-ease);
+}
+
+/* Seek bar on dark video HUD */
+.kadr-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 18px;
+}
+
+.kadr-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.kadr-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: var(--kadr-accent);
+  border: 1.5px solid #ffffff;
+  transition: transform 140ms var(--kadr-ease);
+}
+
+.kadr-seek:hover::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+
+.kadr-seek::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--kadr-accent);
+  border: 1.5px solid #ffffff;
+}
+
+/* Floating reaction animation */
+@keyframes kadr-reaction-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.84);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 0.92;
+    transform: translate3d(0, -108px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -148px, 0) scale(0.92);
+  }
+}
+
+.kadr-reaction-float {
+  animation: kadr-reaction-rise 2.4s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Zen floating chat text shadow (clean typography, zero heavy card box) */
+.kadr-zen-chat-line {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.92),
+    0 0 8px rgba(0, 0, 0, 0.65);
+}
+
+/* Crisp voice activity indicator ring (no neon fuzzy halo) */
+.kadr-voice-active {
+  box-shadow: 0 0 0 2px var(--kadr-voice-ring);
+}
+
+/* Safe-area spacing helpers for Telegram Mini App & mobile notched screens */
+.kadr-safe-top {
+  padding-top: calc(
+    var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)
+  );
+}
+
+.kadr-safe-bottom {
+  padding-bottom: max(
+    env(safe-area-inset-bottom, 0px),
+    var(--tg-safe-area-inset-bottom, 0px),
+    var(--tg-content-safe-area-inset-bottom, 0px)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kadr-transition,
+  .kadr-transition-fast,
+  .kadr-reaction-float {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
