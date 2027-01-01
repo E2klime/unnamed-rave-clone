@@ -13,7 +13,7 @@ function getPluralRules(locale: AppLocale): Intl.PluralRules {
 
 /**
  * Selects the grammatically correct plural noun form for a given count and locale
- * using native `Intl.PluralRules` (including full Russian `one` / `few` / `many` / `other` morphology).
+ * using native `Intl.PluralRules` (supporting `one` / `few` / `many` / `other` forms).
  */
 export function selectPluralForm(
   locale: AppLocale,
@@ -42,9 +42,8 @@ export function selectPluralForm(
 
 /**
  * Formats a numeric count with its localized plural noun form.
- * Example (ru): `formatCount('ru', 1, viewerForms)` -> `"1 зритель"`
- * Example (ru): `formatCount('ru', 2, viewerForms)` -> `"2 зрителя"`
- * Example (ru): `formatCount('ru', 5, viewerForms)` -> `"5 зрителей"`
+ * Example (en): `formatCount('en', 1, viewerForms)` -> `"1 viewer"`
+ * Example (en): `formatCount('en', 2, viewerForms)` -> `"2 viewers"`
  */
 export function formatCount(
   locale: AppLocale,

@@ -245,7 +245,7 @@ describe('src/transport/crypto.ts — HKDF-SHA256 & AES-256-GCM', () => {
 
   it('round-trips AES-256-GCM payloads with unique 96-bit random IVs across calls', async () => {
     const keys = await deriveRoomKeys('room-gcm', 'AbCdEfGhIjKlMnOpQrStUvWxYz');
-    const payload = { kind: 'chat-message', text: 'Привет, мир! 123', nested: [1, true, null] };
+    const payload = { kind: 'chat-message', text: 'Hello, world! — café 123', nested: [1, true, null] };
 
     const enc1 = await encryptPayload(keys.cipherKey, payload, keys.publicTopicId);
     const enc2 = await encryptPayload(keys.cipherKey, payload, keys.publicTopicId);

@@ -63,7 +63,7 @@ describe('i18n Dictionaries Parity & Anti-Slop Compliance', () => {
     }
   });
 
-  it('matches all 8 PROMPT_EN.md bilingual calibration pairs verbatim', () => {
+  it('matches all 8 bilingual calibration pairs verbatim', () => {
     const calibrationPairs: ReadonlyArray<{ key: string; en: string; ru: string }> = [
       { key: 'hud.inSync', en: 'In sync', ru: 'Синхронно' },
       { key: 'hud.snapToHost', en: 'Snap to host', ru: 'Догнать хоста' },

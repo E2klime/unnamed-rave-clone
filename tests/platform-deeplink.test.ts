@@ -83,8 +83,8 @@ describe('Cross-platform Deep-Link Codec (Web <-> Telegram Mini App)', () => {
       'r_abc__k_secret123456=',
       'r_abc__k_secret#123456',
       'r_abc__k_secret 123456',
-      'r_комната__k_' + validSecret,
-      'r_abc__k_секрет12345678',
+      'r_café__k_' + validSecret,
+      'r_abc__k_secrét12345678',
       'x_abc__k_' + validSecret, // wrong prefix
       'r___k_' + validSecret, // empty roomId
       'r_abc__k_', // empty secret
@@ -105,7 +105,7 @@ describe('Cross-platform Deep-Link Codec (Web <-> Telegram Mini App)', () => {
     expect(isValidStartAppParam('valid=bad')).toBe(false);
     expect(isValidStartAppParam('valid#bad')).toBe(false);
     expect(isValidStartAppParam('valid bad')).toBe(false);
-    expect(isValidStartAppParam('привет')).toBe(false);
+    expect(isValidStartAppParam('héllo')).toBe(false);
 
     expect(() =>
       encodeStartAppParam({ roomId: '', roomSecret: validSecret })
